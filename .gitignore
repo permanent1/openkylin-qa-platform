@@ -1,0 +1,34 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local configuration and runtime data
+*.local
+.env
+.env.*
+!.env.example
+
+# Test and coverage outputs
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Logs, caches and temporary files
+*.log
+.vite/
+.cache/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local development notes, validation records and reference attachments
+/logs/
+/ui-reference/

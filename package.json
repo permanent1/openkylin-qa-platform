@@ -1,0 +1,50 @@
+{
+  "name": "openkylin-platform",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "release:prepare": "node scripts/prepare-delivery.mjs",
+    "dev": "npm run dev --workspace=@openkylin/web --",
+    "dev:api": "npm run build:api && npm run start --workspace=@openkylin/api",
+    "dev:runner": "npm run build --workspace=@openkylin/contracts && npm run build --workspace=@openkylin/runner && npm run start --workspace=@openkylin/runner",
+    "dev:fixtures": "node --env-file-if-exists=.env fixtures/serve.mjs",
+    "build:api": "npm run build --workspace=@openkylin/contracts && npm run build --workspace=@openkylin/api",
+    "db:migrate": "npm run build:api && npm run db:migrate --workspace=@openkylin/api",
+    "db:seed": "npm run build:api && npm run db:seed --workspace=@openkylin/api",
+    "storage:init": "npm run build:api && npm run storage:init --workspace=@openkylin/api",
+    "typecheck": "npm run build --workspace=@openkylin/contracts && npm run typecheck --workspace=@openkylin/api && npm run typecheck --workspace=@openkylin/runner && npm run typecheck --workspace=@openkylin/web",
+    "build": "npm run build:api && npm run build --workspace=@openkylin/runner && npm run build --workspace=@openkylin/web",
+    "test:foundation": "npm run build:api && node --test apps/api/test/*.test.mjs",
+    "test:catalog:api": "node --env-file-if-exists=.env --test apps/api/test/catalog.integration.mjs",
+    "test:catalog:browser": "node --env-file-if-exists=.env --test apps/web/test/catalog.browser.mjs",
+    "test:journeys:api": "node --env-file-if-exists=.env --test apps/api/test/journeys.integration.mjs",
+    "test:journeys:browser": "node --env-file-if-exists=.env --test apps/web/test/journeys.browser.mjs",
+    "test:scheduling:api": "node --env-file-if-exists=.env --test apps/api/test/scheduling.integration.mjs",
+    "test:scheduling:browser": "node --env-file-if-exists=.env --test apps/web/test/scheduling.browser.mjs",
+    "test:evidence:api": "node --env-file-if-exists=.env --test apps/api/test/evidence.integration.mjs",
+    "test:evidence:browser": "node --env-file-if-exists=.env --test apps/web/test/evidence.browser.mjs",
+    "test:evidence:visual": "npm run build --workspace=@openkylin/contracts && npm run build --workspace=@openkylin/runner && node --test apps/runner/test/visual.test.mjs",
+    "test:quality:api": "node --env-file-if-exists=.env --test apps/api/test/gates.integration.mjs",
+    "test:quality:browser": "node --env-file-if-exists=.env --test apps/web/test/gates.browser.mjs",
+    "ci:quality": "node scripts/ci-quality-gate.mjs",
+    "test:fixtures:browser": "node --env-file-if-exists=.env --test fixtures/browser-smoke.test.mjs",
+    "verify:stage": "node --env-file-if-exists=.env scripts/verify-stage.mjs",
+    "verify:coverage-report": "node scripts/verify-coverage.mjs",
+    "verify:control-plane": "node --env-file-if-exists=.env scripts/verify-control-plane.mjs",
+    "verify:restore": "node --env-file-if-exists=.env scripts/verify-restore.mjs",
+    "browsers:install": "playwright install chromium firefox webkit",
+    "preview": "npm run preview --workspace=@openkylin/web --"
+  },
+  "devDependencies": {
+    "monocart-coverage-reports": "2.12.9",
+    "playwright": "1.64.1",
+    "typescript": "5.9.3"
+  }
+}

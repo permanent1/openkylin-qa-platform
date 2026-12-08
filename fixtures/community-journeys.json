@@ -1,0 +1,282 @@
+{
+  "fixturePaths": {
+    "fixture-home": [
+      "/community",
+      "/downloads",
+      "/downloads/architectures",
+      "/identity",
+      "/enterprise",
+      "/campus"
+    ],
+    "fixture-docs": [
+      "/docs",
+      "/docs/install",
+      "/mirrors",
+      "/sig",
+      "/sig/docs",
+      "/forum",
+      "/forum/topic",
+      "/cla",
+      "/cla/guide",
+      "/feedback",
+      "/feedback/guide",
+      "/ecosystem/compatibility",
+      "/docs/campus"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "J01",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "文档"
+      ],
+      "publicSources": [
+        "https://www.openkylin.top/",
+        "https://docs.openkylin.top/zh/home",
+        "https://docs.openkylin.top/zh/1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%8F%82%E4%B8%8E/1_3%E7%B3%BB%E7%BB%9F%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/01_openKylin%E7%B3%BB%E7%BB%9F%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/4_openKylin%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-home-docs",
+          "name": "受控 · 社区官网到文档",
+          "persona": "新用户",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j01-open-home","name":"访问社区官网","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j01-home-main","name":"检查社区官网主区","siteId":"fixture-home","action":"assertVisible","locator":{"role":"main"}},
+          {"id":"j01-docs-entry","name":"检查文档入口","siteId":"fixture-home","action":"assertVisible","locator":{"role":"link","name":"文档中心","exact":true}},
+          {"id":"j01-open-docs","name":"从官网进入文档中心","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"文档中心","exact":true},"expectedPathPrefix":"/docs"},
+          {"id":"j01-open-guide","name":"打开安装文档","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"安装文档","exact":true},"expectedPathPrefix":"/docs/install"},
+          {"id":"j01-guide-topic","name":"核对安装准备说明","siteId":"fixture-docs","action":"assertText","locator":{"css":"#install-topic"},"expectedText":"安装前准备","match":"contains"}
+        ]
+      }
+    },
+    {
+      "id": "J02",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "下载"
+      ],
+      "publicSources": [
+        "https://www.openkylin.top/downloads/os-cn.html",
+        "https://www.openkylin.top/downloads/mirrors-cn.html"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-release-download",
+          "name": "受控 · 版本与下载",
+          "persona": "系统使用者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j02-open-home","name":"访问社区下载入口所在页","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j02-downloads","name":"打开系统下载中心","siteId":"fixture-home","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"系统下载","exact":true},"expectedPathPrefix":"/downloads"},
+          {"id":"j02-release-info","name":"核对版本说明","siteId":"fixture-home","action":"assertText","locator":{"css":"#version-current"},"expectedText":"稳定版","match":"contains"},
+          {"id":"j02-architectures","name":"打开架构版本列表","siteId":"fixture-home","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"更多架构版本","exact":true},"expectedPathPrefix":"/downloads/architectures"},
+          {"id":"j02-mirror-index","name":"打开镜像元数据页面","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"镜像站点推荐","exact":true},"expectedPathPrefix":"/mirrors"},
+          {"id":"j02-mirror-checksum","name":"检查镜像校验说明","siteId":"fixture-docs","action":"assertText","locator":{"css":"#mirror-index"},"expectedText":"校验和","match":"contains"}
+        ]
+      }
+    },
+    {
+      "id": "J03",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "SIG",
+        "文档"
+      ],
+      "publicSources": [
+        "https://www.openkylin.top/sig/siglist-cn.html",
+        "https://www.openkylin.top/sig/application-cn.html",
+        "https://gitee.com/openkylin/community"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-sig-discovery",
+          "name": "受控 · 发现 SIG 与贡献资料",
+          "persona": "贡献者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j03-open-home","name":"访问社区贡献导航","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j03-sig-index","name":"打开 SIG 小组列表","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"SIG 列表","exact":true},"expectedPathPrefix":"/sig"},
+          {"id":"j03-sig-groups","name":"查看小组名录","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"list","name":"公开 SIG"}},
+          {"id":"j03-docs-sig","name":"查看文档 SIG 详情","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"文档 SIG","exact":true},"expectedPathPrefix":"/sig/docs"},
+          {"id":"j03-sig-collaboration","name":"核对协作职责","siteId":"fixture-docs","action":"assertText","locator":{"css":"#sig-description"},"expectedText":"文档维护","match":"contains"},
+          {"id":"j03-sig-guide","name":"检查贡献资料入口","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"link","name":"SIG 贡献指南","exact":true}}
+        ]
+      }
+    },
+    {
+      "id": "J04",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "论坛"
+      ],
+      "publicSources": [
+        "https://www.openkylin.top/home_content/index-cn.html",
+        "https://bbs.openkylin.top/",
+        "https://bbs.openkylin.top/categories",
+        "https://bbs.openkylin.top/guidelines"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-forum-visit",
+          "name": "受控 · 访问公开论坛",
+          "persona": "社区参与者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j04-open-home","name":"访问社区论坛入口所在页","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j04-forum-index","name":"从官网进入论坛","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"社区论坛","exact":true},"expectedPathPrefix":"/forum"},
+          {"id":"j04-forum-categories","name":"检查公开版块目录","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"list","name":"公开版块"}},
+          {"id":"j04-forum-topic","name":"阅读公开置顶话题","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"论坛入门须知","exact":true},"expectedPathPrefix":"/forum/topic"},
+          {"id":"j04-forum-article","name":"核对话题正文","siteId":"fixture-docs","action":"assertText","locator":{"css":"#forum-content"},"expectedText":"公开版块","match":"contains"},
+          {"id":"j04-forum-return","name":"检查返回版块入口","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"link","name":"返回论坛版块","exact":true}}
+        ]
+      }
+    },
+    {
+      "id": "J05",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "CLA",
+        "统一身份"
+      ],
+      "publicSources": [
+        "https://cla.openkylin.top/",
+        "https://id.openkylin.top/personal-center"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-cla-identity",
+          "name": "受控 · CLA 与统一身份入口",
+          "persona": "待参与贡献者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j05-open-home","name":"访问社区贡献入口所在页","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j05-cla-entry","name":"进入 CLA 协议介绍","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"社区 CLA","exact":true},"expectedPathPrefix":"/cla"},
+          {"id":"j05-cla-agreement","name":"检查协议说明","siteId":"fixture-docs","action":"assertText","locator":{"css":"#cla-agreement"},"expectedText":"贡献者许可协议","match":"contains"},
+          {"id":"j05-cla-guide","name":"打开 CLA 阅读指引","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"协议阅读指引","exact":true},"expectedPathPrefix":"/cla/guide"},
+          {"id":"j05-identity-entry","name":"进入统一身份说明","siteId":"fixture-docs","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"统一身份入口","exact":true},"expectedPathPrefix":"/identity"},
+          {"id":"j05-identity-policy","name":"确认身份入口说明","siteId":"fixture-home","action":"assertText","locator":{"css":"#identity-policy"},"expectedText":"公开说明","match":"contains"}
+        ]
+      }
+    },
+    {
+      "id": "J06",
+      "version": "1.0.0",
+      "facilities": [
+        "官网",
+        "论坛",
+        "社区反馈"
+      ],
+      "publicSources": [
+        "https://www.openkylin.top/home_content/index-cn.html",
+        "https://bbs.openkylin.top/c/69-category/69",
+        "https://bbs.openkylin.top/t/topic/170980",
+        "https://bbs.openkylin.top/c/69-category/50-category/50"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-feedback-entry",
+          "name": "受控 · 查看社区反馈渠道",
+          "persona": "反馈者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "fixture-home",
+          "fixture-docs"
+        ],
+        "steps": [
+          {"id":"j06-open-home","name":"访问社区反馈入口所在页","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j06-feedback-entry","name":"检查社区反馈入口","siteId":"fixture-home","action":"assertVisible","locator":{"role":"link","name":"社区反馈","exact":true}},
+          {"id":"j06-feedback-index","name":"进入反馈与建议版块","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"社区反馈","exact":true},"expectedPathPrefix":"/feedback"},
+          {"id":"j06-feedback-category","name":"核对反馈类别说明","siteId":"fixture-docs","action":"assertText","locator":{"css":"#feedback-description"},"expectedText":"反馈流程","match":"contains"},
+          {"id":"j06-feedback-guide","name":"打开公开反馈说明","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"反馈使用说明","exact":true},"expectedPathPrefix":"/feedback/guide"},
+          {"id":"j06-help-entry","name":"检查帮助入口","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"link","name":"常见问题","exact":true}}
+        ]
+      }
+    },
+    {
+      "id": "J07",
+      "version": "1.0.0",
+      "facilities": ["官网", "企业服务", "生态适配", "下载中心"],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-enterprise-compatibility",
+          "name": "受控 · 企业成员服务与生态适配查询",
+          "persona": "企业成员",
+          "readOnly": true
+        },
+        "allowedSites": ["fixture-home", "fixture-docs"],
+        "steps": [
+          {"id":"j07-open-home","name":"浏览社区服务入口","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j07-enterprise-entry","name":"进入企业成员服务","siteId":"fixture-home","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"企业成员服务","exact":true},"expectedPathPrefix":"/enterprise"},
+          {"id":"j07-compatibility-entry","name":"跨站打开适配清单","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"生态适配清单","exact":true},"expectedPathPrefix":"/ecosystem/compatibility"},
+          {"id":"j07-verify-compatibility","name":"核对适配清单的架构字段","siteId":"fixture-docs","action":"assertText","locator":{"css":"#compatibility-fields"},"expectedText":"架构","match":"contains"},
+          {"id":"j07-download-entry","name":"返回对应的系统下载页","siteId":"fixture-docs","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"下载适配版本","exact":true},"expectedPathPrefix":"/downloads"},
+          {"id":"j07-download-title","name":"核对系统下载中心标题","siteId":"fixture-home","action":"assertVisible","locator":{"role":"heading","name":"系统下载中心","exact":true}}
+        ]
+      }
+    },
+    {
+      "id": "J08",
+      "version": "1.0.0",
+      "facilities": ["官网", "高校频道", "文档", "论坛"],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "community-campus-resources",
+          "name": "受控 · 高校开源社团与课程资源获取",
+          "persona": "高校成员",
+          "readOnly": true
+        },
+        "allowedSites": ["fixture-home", "fixture-docs"],
+        "steps": [
+          {"id":"j08-open-home","name":"浏览社区公共入口","siteId":"fixture-home","action":"goto","path":"/community"},
+          {"id":"j08-campus-entry","name":"进入高校开源频道","siteId":"fixture-home","destinationSiteId":"fixture-home","action":"clickNavigation","locator":{"role":"link","name":"高校开源频道","exact":true},"expectedPathPrefix":"/campus"},
+          {"id":"j08-course-entry","name":"跨站查看课程与实验资料","siteId":"fixture-home","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"课程与实验资料","exact":true},"expectedPathPrefix":"/docs/campus"},
+          {"id":"j08-course-outline","name":"核对课程资料包含实践内容","siteId":"fixture-docs","action":"assertText","locator":{"css":"#campus-course-outline"},"expectedText":"开源实践","match":"contains"},
+          {"id":"j08-forum-entry","name":"查看社团交流版块","siteId":"fixture-docs","destinationSiteId":"fixture-docs","action":"clickNavigation","locator":{"role":"link","name":"社团交流入口","exact":true},"expectedPathPrefix":"/forum"},
+          {"id":"j08-forum-categories","name":"核对社区论坛公开版块","siteId":"fixture-docs","action":"assertVisible","locator":{"role":"list","name":"公开版块","exact":true}}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@openkylin/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fastify REST API for the openKylin quality platform.",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:migrate": "node --env-file-if-exists=../../.env dist/migrate.js",
+    "db:seed": "node --env-file-if-exists=../../.env dist/seed.js",
+    "storage:init": "node --env-file-if-exists=../../.env dist/init-storage.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "@fastify/swagger": "^9.9.5",
+    "@openkylin/contracts": "0.1.0",
+    "@sinclair/typebox": "^0.34.52",
+    "cron-parser": "^5.10.6",
+    "fastify": "^5.12.8",
+    "ioredis": "^5.11.1",
+    "pg": "^8.23.1",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "~5.9.3"
+  }
+}

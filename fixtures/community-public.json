@@ -1,0 +1,708 @@
+{
+  "journeys": [
+    {
+      "id": "P01",
+      "version": "1.0.3",
+      "facilities": [
+        "官网",
+        "文档"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-home-docs",
+          "name": "官网到文档平台",
+          "persona": "社区小白",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home",
+          "public-docs"
+        ],
+        "steps": [
+          {
+            "id": "p01-home",
+            "name": "打开官网首页",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/index-cn.html"
+          },
+          {
+            "id": "p01-home-title",
+            "name": "校验官网页面标题",
+            "siteId": "public-home",
+            "action": "assertTitle",
+            "expectedText": "openKylin",
+            "match": "contains"
+          },
+          {
+            "id": "p01-docs-entry",
+            "name": "检查公开文档中心入口",
+            "siteId": "public-home",
+            "action": "assertVisible",
+            "locator": {
+              "css": "footer a[href=\"https://docs.openkylin.top/\"]"
+            }
+          },
+          {
+            "id": "p01-docs",
+            "name": "打开文档平台的中文入口",
+            "siteId": "public-docs",
+            "action": "goto",
+            "path": "/zh/home"
+          },
+          {
+            "id": "p01-docs-title",
+            "name": "校验文档平台标题",
+            "siteId": "public-docs",
+            "action": "assertTitle",
+            "expectedText": "openKylin文档平台",
+            "match": "contains"
+          },
+          {
+            "id": "p01-docs-path",
+            "name": "检查文档首页路径",
+            "siteId": "public-docs",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/zh/home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "version": "1.1.0",
+      "facilities": [
+        "官网",
+        "下载"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-release-download",
+          "name": "下载中心与镜像说明",
+          "persona": "社区小白",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home"
+        ],
+        "steps": [
+          {
+            "id": "p02-download",
+            "name": "打开系统下载中心",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/downloads/os-cn.html"
+          },
+          {
+            "id": "p02-download-heading",
+            "name": "校验下载中心正文标题",
+            "siteId": "public-home",
+            "action": "assertText",
+            "locator": {
+              "css": ".download-hero__title"
+            },
+            "expectedText": "下载openKylin",
+            "match": "contains"
+          },
+          {
+            "id": "p02-all-versions",
+            "name": "确认所有版本区域存在",
+            "siteId": "public-home",
+            "action": "assertVisible",
+            "locator": {
+              "css": "#all-versions-title"
+            }
+          },
+          {
+            "id": "p02-timeline",
+            "name": "确认版本发布动态区域",
+            "siteId": "public-home",
+            "action": "assertVisible",
+            "locator": {
+              "css": "#timeline-title"
+            }
+          },
+          {
+            "id": "p02-mirrors",
+            "name": "打开镜像说明页面",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/downloads/mirrors-cn.html"
+          },
+          {
+            "id": "p02-mirrors-heading",
+            "name": "核对镜像站下载标题",
+            "siteId": "public-home",
+            "action": "assertText",
+            "locator": {
+              "css": "#ok_mirror_list"
+            },
+            "expectedText": "镜像站下载",
+            "match": "contains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "version": "1.0.1",
+      "facilities": [
+        "官网",
+        "SIG"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-sig-discovery",
+          "name": "SIG 发现与协作说明",
+          "persona": "开发者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home"
+        ],
+        "steps": [
+          {
+            "id": "p03-home",
+            "name": "打开社区官网",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/index-cn.html"
+          },
+          {
+            "id": "p03-sig-entry",
+            "name": "进入社区 SIG 介绍",
+            "siteId": "public-home",
+            "destinationSiteId": "public-home",
+            "action": "clickNavigation",
+            "locator": {
+              "role": "link",
+              "name": "社区SIG介绍",
+              "exact": true
+            },
+            "expectedPathPrefix": "/sig/siglist-cn.html"
+          },
+          {
+            "id": "p03-sig-title",
+            "name": "核对 SIG 页面标题",
+            "siteId": "public-home",
+            "action": "assertTitle",
+            "expectedText": "openKylin SIG",
+            "match": "equals"
+          },
+          {
+            "id": "p03-join-link",
+            "name": "确认加入 SIG 的公开说明入口",
+            "siteId": "public-home",
+            "action": "assertVisible",
+            "locator": {
+              "role": "link",
+              "name": "加入SIG组",
+              "exact": true
+            }
+          },
+          {
+            "id": "p03-read-join",
+            "name": "打开加入 SIG 的说明",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/sig/application-cn.html"
+          },
+          {
+            "id": "p03-join-heading",
+            "name": "核对加入 SIG 的说明标题",
+            "siteId": "public-home",
+            "action": "assertVisible",
+            "locator": {
+              "role": "heading",
+              "name": "加入SIG组",
+              "exact": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "version": "1.1.2",
+      "facilities": [
+        "官网",
+        "论坛"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-forum-visit",
+          "name": "社区论坛版块发现",
+          "persona": "社区爱好者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home",
+          "public-forum"
+        ],
+        "steps": [
+          {
+            "id": "p04-home",
+            "name": "打开含社区导航的官网页面",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/index-cn.html"
+          },
+          {
+            "id": "p04-forum",
+            "name": "从官网进入社区论坛",
+            "siteId": "public-home",
+            "destinationSiteId": "public-forum",
+            "action": "clickNavigation",
+            "locator": {
+              "css": "footer a[href=\"https://bbs.openkylin.top/\"]"
+            },
+            "expectedPathPrefix": "/"
+          },
+          {
+            "id": "p04-forum-title",
+            "name": "核对论坛首页标题",
+            "siteId": "public-forum",
+            "action": "assertTitle",
+            "expectedText": "openKylin社区论坛",
+            "match": "contains"
+          },
+          {
+            "id": "p04-categories",
+            "name": "打开公开版块索引",
+            "siteId": "public-forum",
+            "action": "goto",
+            "path": "/categories"
+          },
+          {
+            "id": "p04-newcomers",
+            "name": "打开新手入门版块",
+            "siteId": "public-forum",
+            "action": "goto",
+            "path": "/c/61-category/61"
+          },
+          {
+            "id": "p04-newcomers-title",
+            "name": "核对新手入门版块标题",
+            "siteId": "public-forum",
+            "action": "assertTitle",
+            "expectedText": "新手入门",
+            "match": "contains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "version": "1.0.2",
+      "facilities": [
+        "官网",
+        "CLA",
+        "统一身份"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-cla-identity",
+          "name": "CLA 与匿名身份入口",
+          "persona": "开发者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home",
+          "public-cla",
+          "public-identity"
+        ],
+        "steps": [
+          {
+            "id": "p05-home",
+            "name": "打开含贡献导航的官网页面",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/index-cn.html"
+          },
+          {
+            "id": "p05-cla",
+            "name": "打开 CLA 公共说明",
+            "siteId": "public-cla",
+            "action": "goto",
+            "path": "/"
+          },
+          {
+            "id": "p05-cla-title",
+            "name": "核对 CLA 系统标题",
+            "siteId": "public-cla",
+            "action": "assertTitle",
+            "expectedText": "开放麒麟CLA签署系统",
+            "match": "contains"
+          },
+          {
+            "id": "p05-cla-agreement",
+            "name": "确认贡献者许可协议标题",
+            "siteId": "public-cla",
+            "action": "assertVisible",
+            "locator": {
+              "role": "heading",
+              "name": "贡献者许可协议",
+              "exact": true
+            }
+          },
+          {
+            "id": "p05-identity",
+            "name": "匿名打开统一用户中心",
+            "siteId": "public-identity",
+            "action": "goto",
+            "path": "/login"
+          },
+          {
+            "id": "p05-identity-title",
+            "name": "核对统一用户中心标题",
+            "siteId": "public-identity",
+            "action": "assertTitle",
+            "expectedText": "openKylin统一用户中心",
+            "match": "contains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "version": "1.1.0",
+      "facilities": [
+        "论坛",
+        "反馈"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-feedback-entry",
+          "name": "论坛反馈指引",
+          "persona": "社区爱好者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-forum"
+        ],
+        "steps": [
+          {
+            "id": "p06-categories",
+            "name": "打开论坛类别",
+            "siteId": "public-forum",
+            "action": "goto",
+            "path": "/categories"
+          },
+          {
+            "id": "p06-feedback",
+            "name": "进入反馈与建议版块",
+            "siteId": "public-forum",
+            "action": "goto",
+            "path": "/c/69-category/69"
+          },
+          {
+            "id": "p06-feedback-title",
+            "name": "核对反馈版块标题",
+            "siteId": "public-forum",
+            "action": "assertTitle",
+            "expectedText": "反馈与建议",
+            "match": "contains"
+          },
+          {
+            "id": "p06-guide",
+            "name": "打开置顶反馈类别说明",
+            "siteId": "public-forum",
+            "action": "goto",
+            "path": "/t/topic/170980"
+          },
+          {
+            "id": "p06-guide-title",
+            "name": "核对反馈指南题名",
+            "siteId": "public-forum",
+            "action": "assertTitle",
+            "expectedText": "关于“反馈与建议”类别",
+            "match": "contains"
+          },
+          {
+            "id": "p06-guide-path",
+            "name": "核对置顶说明的公开路径",
+            "siteId": "public-forum",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/t/topic/170980"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "version": "1.1.0",
+      "facilities": [
+        "SIG"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-sig-platform",
+          "name": "SIG 申请说明",
+          "persona": "开发者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-sig"
+        ],
+        "steps": [
+          {
+            "id": "p07-open",
+            "name": "打开SIG 申请说明入口",
+            "siteId": "public-sig",
+            "action": "goto",
+            "path": "/sig/application-cn.html"
+          },
+          {
+            "id": "p07-title",
+            "name": "核对页面标题",
+            "siteId": "public-sig",
+            "action": "assertTitle",
+            "expectedText": "申请加入SIG",
+            "match": "contains"
+          },
+          {
+            "id": "p07-content",
+            "name": "确认公开内容入口可见",
+            "siteId": "public-sig",
+            "action": "assertVisible",
+            "locator": {
+              "role": "heading",
+              "name": "加入SIG组",
+              "exact": true
+            }
+          },
+          {
+            "id": "p07-url",
+            "name": "核对平台访问路径",
+            "siteId": "public-sig",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/sig/application-cn.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "version": "1.2.2",
+      "facilities": [
+        "活动"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-events-discovery",
+          "name": "社区活动与日程",
+          "persona": "高校成员",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-events"
+        ],
+        "runtime": {
+          "matrix": {
+            "browsers": ["chromium"],
+            "viewports": [{ "id": "desktop-wide", "width": 1920, "height": 1080 }]
+          }
+        },
+        "steps": [
+          {
+            "id": "p08-open",
+            "name": "打开社区活动与日程入口",
+            "siteId": "public-events",
+            "action": "goto",
+            "path": "/dynamic/schedules.html"
+          },
+          {
+            "id": "p08-title",
+            "name": "核对页面标题",
+            "siteId": "public-events",
+            "action": "assertTitle",
+            "expectedText": "社区日程",
+            "match": "contains"
+          },
+          {
+            "id": "p08-content",
+            "name": "确认日程筛选区可见",
+            "siteId": "public-events",
+            "action": "assertVisible",
+            "locator": {
+              "css": ".schedule_search"
+            }
+          },
+          {
+            "id": "p08-url",
+            "name": "核对平台访问路径",
+            "siteId": "public-events",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/dynamic/schedules.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "version": "1.2.2",
+      "facilities": [
+        "官网",
+        "构建"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-build-discovery",
+          "name": "开发者构建资源发现",
+          "persona": "开发者",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-home",
+          "public-build"
+        ],
+        "steps": [
+          {
+            "id": "p09-home",
+            "name": "打开社区官网",
+            "siteId": "public-home",
+            "action": "goto",
+            "path": "/index-cn.html"
+          },
+          {
+            "id": "p09-open",
+            "name": "打开开发者构建资源发现入口",
+            "siteId": "public-build",
+            "action": "goto",
+            "path": "/developers/index-cn.html"
+          },
+          {
+            "id": "p09-title",
+            "name": "核对页面标题",
+            "siteId": "public-build",
+            "action": "assertTitle",
+            "expectedText": "开发-openKylin",
+            "match": "contains"
+          },
+          {
+            "id": "p09-content",
+            "name": "确认公开内容入口可见",
+            "siteId": "public-build",
+            "action": "assertVisible",
+            "locator": {
+              "css": "li > a[href=\"https://build.openkylin.top/\"]:has(h5)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "version": "1.2.0",
+      "facilities": [
+        "生态"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-ecosystem-discovery",
+          "name": "软件生态与兼容适配",
+          "persona": "企业成员",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-ecosystem"
+        ],
+        "steps": [
+          {
+            "id": "p10-open",
+            "name": "打开软件生态与兼容适配入口",
+            "siteId": "public-ecosystem",
+            "action": "goto",
+            "path": "/support/"
+          },
+          {
+            "id": "p10-title",
+            "name": "核对页面标题",
+            "siteId": "public-ecosystem",
+            "action": "assertTitle",
+            "expectedText": "兼容适配",
+            "match": "contains"
+          },
+          {
+            "id": "p10-content",
+            "name": "确认公开内容入口可见",
+            "siteId": "public-ecosystem",
+            "action": "assertVisible",
+            "locator": {
+              "css": "h2.list_banner_title"
+            }
+          },
+          {
+            "id": "p10-url",
+            "name": "核对平台访问路径",
+            "siteId": "public-ecosystem",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/support/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "version": "1.1.0",
+      "facilities": [
+        "下载"
+      ],
+      "document": {
+        "schemaVersion": "1.0.0",
+        "meta": {
+          "id": "public-mirrors-discovery",
+          "name": "镜像服务与系统版本发现",
+          "persona": "社区小白",
+          "readOnly": true
+        },
+        "allowedSites": [
+          "public-mirrors"
+        ],
+        "steps": [
+          {
+            "id": "p11-open",
+            "name": "打开镜像服务与系统版本发现入口",
+            "siteId": "public-mirrors",
+            "action": "goto",
+            "path": "/downloads/index-cn.html"
+          },
+          {
+            "id": "p11-title",
+            "name": "核对页面标题",
+            "siteId": "public-mirrors",
+            "action": "assertTitle",
+            "expectedText": "openKylin开源操作系统",
+            "match": "contains"
+          },
+          {
+            "id": "p11-content",
+            "name": "确认公开内容入口可见",
+            "siteId": "public-mirrors",
+            "action": "assertVisible",
+            "locator": {
+              "css": "#all-versions-title"
+            }
+          },
+          {
+            "id": "p11-url",
+            "name": "核对平台访问路径",
+            "siteId": "public-mirrors",
+            "action": "assertUrl",
+            "expectedPathPrefix": "/downloads/index-cn.html"
+          }
+        ]
+      }
+    }
+  ]
+}

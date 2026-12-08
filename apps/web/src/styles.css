@@ -1,0 +1,16 @@
+@import "tailwindcss" source("./");
+
+/* Predictable row height keeps the journey pager above the fold. */
+.journey-table {
+  table-layout: fixed;
+}
+
+.journey-table tbody tr {
+  height: 44px;
+}
+
+.journey-table tbody td {
+  padding-block: 8px;
+}
+
+.journey-table th { width: calc(100% / 7); }
